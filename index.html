@@ -135,7 +135,7 @@ button{cursor:pointer}
 
 <section id="v2" class="view" hidden>
   <div class="vh">
-    <div><h2>Absence</h2><p>الأبديت الأخير: ملف المناديب الناشطة (فيه Hub Feedback) + ملف OFD حديث. النتيجة متقسمة نصين: اللي انضموا خلال آخر شهر، وباقي المناديب.</p></div>
+    <div><h2>Absence</h2><p>الأبديت الأخير: ملف المناديب الناشطة (فيه Hub Feedback) + ملف OFD حديث. النتيجة متقسمة نصين: اللي انضموا خلال آخر شهر، وباقي المناديب. اللي استلم شغل بيفضل في النتيجة والفيدباك قدامه Active.</p></div>
     <label class="dfield" title="الشهر بيتحسب لحد التاريخ ده"><b>DATE</b><input type="date" id="d2"></label>
   </div>
   <div class="srcs">
@@ -184,6 +184,7 @@ td.fbc{white-space:normal;min-width:220px;direction:auto;text-align:start;outlin
 td.fbc:empty::before{content:"—";color:var(--mu)}
 td.fbc:focus{background:color-mix(in srgb,var(--amb) 12%,transparent)}
 td.why{color:var(--red2);font-weight:700}
+td.fbc.act{color:var(--teal);font-weight:800}
 .ck{width:18px;height:18px;accent-color:var(--red)}
 .note{font-size:13px;color:var(--mu);margin-top:8px}
 .grh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.grh h3{margin:0;display:flex;align-items:center;gap:10px}.grh p{margin:0;color:var(--mu);font-size:14px}
@@ -287,16 +288,16 @@ function run(){
   if(S.stars&&ok('stars',S.stars)&&S.ofd1&&ok('ofd1',S.ofd1)){const st=starsList('stars'),o=sets(S.ofd1),w=[],a=[];for(const s of st.lm)(did(s,o)?w:a).push(s);const ref=refD('#d1'),start=monthBack(ref);for(const s of st.lm)s.isNew=!!(s.jd&&s.jd>=start);
     R.v1={...st,worked:w,absent:a,ref,start,hasJ:S.stars.map.joined>=0,hubs:byHub(st.lm,a),ofdRows:S.ofd1.rows.length}}
   if(S.stars2&&ok('stars2',S.stars2)&&S.ofd2&&ok('ofd2',S.ofd2)){const st=starsList('stars2'),o=sets(S.ofd2),w=[],a=[];for(const s of st.lm)(did(s,o)?w:a).push(s);
-    const ref=refD(),start=monthBack(ref);for(const s of a)s.isNew=!!(s.jd&&s.jd>=start);
-    R.v2={...st,worked:w,absent:a,newA:a.filter(s=>s.isNew),oldA:a.filter(s=>!s.isNew),noDate:a.filter(s=>!s.jd).length,ref,start,hubs:byHub(st.lm,a),hasFb:S.stars2.map.fb>=0,hasJ:S.stars2.map.joined>=0}}
+    const ref=refD(),start=monthBack(ref);for(const s of st.lm)s.isNew=!!(s.jd&&s.jd>=start);for(const s of w)s.active=true;
+    R.v2={...st,worked:w,absent:a,all:[...a,...w],newA:a.filter(s=>s.isNew),oldA:a.filter(s=>!s.isNew),noDate:a.filter(s=>!s.jd).length,ref,start,hubs:byHub(st.lm,a),hasFb:S.stars2.map.fb>=0,hasJ:S.stars2.map.joined>=0}}
   for(const v of['v1','v2']){U[v].sel.clear();render(v)}}
 
 /* render */
 const BASE=['DATE','Star Id','Full Name','Hub','Star Fawry Id','Joined At','Vehicle Type','Contractor'];
-const fbOf=s=>edits.has(s.k)?edits.get(s.k):(s.fb||'');
+const fbOf=s=>edits.has(s.k)?edits.get(s.k):s.active?'Active':(s.fb||'');
 const cols=v=>v==='v2'?[...BASE,'Feedback']:U.v1.tab==='excluded'?[...BASE,'Reason']:BASE;
 const vals=(v,s)=>{const b=[dval(v==='v1'?'#d1':'#d2'),s.id,s.name,s.hub,s.fawry,s.joined,s.vehicle,s.contractor];if(v==='v2')b.push(fbOf(s));else if(U.v1.tab==='excluded')b.push(s.why);return b};
-const listOf=(v,g)=>{const r=R[v];const L=v==='v2'?r.absent:r[{absent:'absent',worked:'worked',excluded:'ex'}[U.v1.tab]];return g==='new'?L.filter(s=>s.isNew):g==='old'?L.filter(s=>!s.isNew):L};
+const listOf=(v,g)=>{const r=R[v];const L=v==='v2'?r.all:r[{absent:'absent',worked:'worked',excluded:'ex'}[U.v1.tab]];return g==='new'?L.filter(s=>s.isNew):g==='old'?L.filter(s=>!s.isNew):L};
 const noDate=(v,L)=>L.filter(s=>!s.jd).length;
 const shown=(v,g)=>{const u=U[v],q=u.q.trim().toLowerCase();return listOf(v,g).filter(s=>(!u.hub||(s.hub||'—')===u.hub)&&(!q||[s.id,s.name,s.hub,s.contractor,s.fawry,s.vehicle,v==='v2'?fbOf(s):''].some(x=>String(x).toLowerCase().includes(q))))};
 const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
@@ -315,15 +316,15 @@ function render(v){const r=R[v],box=$('#res-'+v);$('#n-'+v).textContent=r?n(r.ab
     {l:'مستبعد (مش Last Mile)',n:n(r.ex.length),s:'من '+n(r.total)+' في الملف',c:'c-amb'},
     {l:'غياب جدد (آخر شهر)',n:n(r.absent.filter(s=>s.isNew).length),s:'و '+n(r.absent.filter(s=>!s.isNew).length)+' من باقي المناديب',c:'c-red'}]:[
     {l:'غياب نهائي',n:n(r.absent.length),s:pct(r.absent.length,r.lm.length)+'% من Last Mile',c:'hero'},
+    {l:'Active (استلموا شغل)',n:n(r.worked.length),s:'الفيدباك قدامهم Active',c:'c-amb'},
     {l:'انضموا خلال آخر شهر',n:n(listOf(v,'new').length),s:'من '+bd(r.start),c:'c-teal'},
     {l:'باقي المناديب',n:n(listOf(v,'old').length),s:'قبل '+bd(r.start),c:'c-blu'},
-    {l:'بدون فيدباك',n:n(r.absent.filter(s=>!fbOf(s)).length),s:r.hasFb?'محتاجين متابعة':'مفيش خانة Feedback في الملف',c:'c-red'},
-    {l:'اشتغلوا (OFD الحديث)',n:n(r.worked.length),s:'من '+n(r.lm.length)+' Last Mile',c:'c-amb'}];
+    {l:'غياب بدون فيدباك',n:n(r.absent.filter(s=>!fbOf(s)).length),s:r.hasFb?'محتاجين متابعة':'مفيش خانة Feedback في الملف',c:'c-red'}];
   const mx=Math.max(1,...r.hubs.map(h=>h.abs));
   const hubs=r.hubs.map(h=>`<button class="hub${u.hub===h.hub?' on':''}" data-hub="${esc(h.hub)}" title="${esc(h.hub)}"><span class="n">${esc(h.hub)}</span><span class="bar"><i style="width:${v==='v1'?pct(h.abs,h.total):h.abs/mx*100}%"></i></span><span class="v"><b>${h.abs}</b> / ${h.total} · ${pct(h.abs,h.total)}% · شهر ${h.nw}</span></button>`).join('');
   const filt=`<input type="search" data-q placeholder="بحث بالاسم أو Star Id أو Hub…" value="${esc(u.q)}"><select data-h><option value="">كل الـ Hubs</option>${r.hubs.map(h=>`<option${u.hub===h.hub?' selected':''}>${esc(h.hub)}</option>`).join('')}</select>`;
   const tw=g=>`<p class="cnt" data-cnt="${g}"></p><div class="tw scroll" data-tw="${g}"></div>`;
-  const gcards=()=>['new','old'].map(g=>{const L=listOf(v,g),nd=g==='old'?noDate(v,L):0;return`<div class="card grp ${g}" data-g="${g}"><div class="grh"><h3>${GL[g]} <span class="pill">${n(L.length)}</span></h3><p>${g==='new'?`Joined At من ${bd(r.start)} لحد ${bd(r.ref)}`:`Joined At قبل ${bd(r.start)}${nd?` · منهم ${n(nd)} من غير تاريخ`:''}`}</p></div><div class="tb">${BTNS}</div>${tw(g)}</div>`}).join('');
+  const gcards=()=>['new','old'].map(g=>{const L=listOf(v,g),nd=g==='old'?noDate(v,L):0;const ac=v==='v2'?L.filter(s=>s.active).length:0;return`<div class="card grp ${g}" data-g="${g}"><div class="grh"><h3>${GL[g]} <span class="pill">${n(L.length)}</span></h3><p>${v==='v2'?`غياب ${n(L.length-ac)} · Active ${n(ac)} · `:''}${g==='new'?`Joined At من ${bd(r.start)} لحد ${bd(r.ref)}`:`Joined At قبل ${bd(r.start)}${nd?` · منهم ${n(nd)} من غير تاريخ`:''}`}</p></div><div class="tb">${BTNS}</div>${tw(g)}</div>`}).join('');
   const jw=r.hasJ?'':'<div class="note" style="color:var(--red2)">مش لاقي عمود Joined At في ملف المناديب، اختاره من "أعمدة الربط" عشان التقسيم يشتغل.</div>';
   let body;
   if(v==='v1')body=u.tab!=='excluded'?`<div class="card"><div class="seg">${[['absent','الغياب',r.absent.length,'a'],['worked','اشتغلوا',r.worked.length,'w'],['excluded','المستبعدين',r.ex.length,'']].map(([k,l,c,cl])=>`<button data-tab="${k}" class="${cl}${u.tab===k?' on':''}">${l} (${n(c)})</button>`).join('')}</div>
@@ -338,18 +339,18 @@ function render(v){const r=R[v],box=$('#res-'+v);$('#n-'+v).textContent=r?n(r.ab
 function table(v,g){const box=$('#res-'+v);if(!R[v])return;const u=U[v],L=shown(v,g),c=cols(v);
   box.querySelector(`[data-cnt="${g}"]`).textContent=cntTxt(v,g);
   const all=L.length&&L.every(s=>u.sel.has(s.k));
-  box.querySelector(`[data-tw="${g}"]`).innerHTML=L.length?`<table><thead><tr><th><input type="checkbox" class="ck" data-all aria-label="تحديد الكل"${all?' checked':''}></th>${c.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${L.map(s=>{const x=vals(v,s);return`<tr data-k="${esc(s.k)}"${u.sel.has(s.k)?' class="sel"':''}><td><input type="checkbox" class="ck"${u.sel.has(s.k)?' checked':''} aria-label="تحديد"></td>${x.map((y,i)=>c[i]==='Feedback'?`<td class="fbc" contenteditable="true" dir="auto">${esc(y)}</td>`:c[i]==='Reason'?`<td class="why">${esc(y)}</td>`:`<td>${esc(y)}</td>`).join('')}</tr>`}).join('')}</tbody></table>`:'<p class="note" style="padding:12px;margin:0">مفيش مناديب هنا.</p>'}
+  box.querySelector(`[data-tw="${g}"]`).innerHTML=L.length?`<table><thead><tr><th><input type="checkbox" class="ck" data-all aria-label="تحديد الكل"${all?' checked':''}></th>${c.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${L.map(s=>{const x=vals(v,s);return`<tr data-k="${esc(s.k)}"${u.sel.has(s.k)?' class="sel"':''}><td><input type="checkbox" class="ck"${u.sel.has(s.k)?' checked':''} aria-label="تحديد"></td>${x.map((y,i)=>c[i]==='Feedback'?`<td class="fbc${s.active&&!edits.has(s.k)?' act':''}" contenteditable="true" dir="auto">${esc(y)}</td>`:c[i]==='Reason'?`<td class="why">${esc(y)}</td>`:`<td>${esc(y)}</td>`).join('')}</tr>`}).join('')}</tbody></table>`:'<p class="note" style="padding:12px;margin:0">مفيش مناديب هنا.</p>'}
 const tsv=(c,rows)=>[c,...rows].map(r=>r.map(x=>String(x??'').replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n');
 const MI=Object.fromEntries(MON.map((m,i)=>[m,i]));
 const xv=v=>{if(typeof v!=='string')return v;if(/^[1-9]\d{0,14}$/.test(v))return{t:'n',v:+v,z:'0'};const m=v.match(/^(\d{2})-([A-Z][a-z]{2})-(\d{4})$/);if(m&&MI[m[2]]!=null)return{t:'n',v:(Date.UTC(+m[3],MI[m[2]],+m[1])-Date.UTC(1899,11,30))/864e5,z:'dd-mmm-yyyy'};return v};
 const sheet=(c,rows,w)=>{const ws=XLSX.utils.aoa_to_sheet([c,...rows.map(r=>r.map(xv))]);ws['!cols']=c.map((h,i)=>({wch:w?.[i]||Math.min(45,Math.max(h.length+2,...rows.slice(0,300).map(r=>String(r[i]??'').length+2)))}));ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:rows.length,c:c.length-1}})};return ws};
 function exportX(v){const r=R[v],wb=XLSX.utils.book_new(),d=dval(v==='v1'?'#d1':'#d2');const row=s=>[d,s.id,s.name,s.hub,s.fawry,s.joined,s.vehicle,s.contractor];
-  const hs=r.hubs.map(h=>v==='v1'?[h.hub,h.total,h.total-h.abs,h.abs,h.nw,h.abs-h.nw,pct(h.abs,h.total)/100]:[h.hub,h.total,h.abs,h.nw,h.abs-h.nw,h.fb,h.abs-h.fb]);
+  const hs=r.hubs.map(h=>v==='v1'?[h.hub,h.total,h.total-h.abs,h.abs,h.nw,h.abs-h.nw,pct(h.abs,h.total)/100]:[h.hub,h.total,h.total-h.abs,h.abs,h.nw,h.abs-h.nw,h.fb,h.abs-h.fb]);
   if(v==='v1'){const nA=r.absent.filter(s=>s.isNew),oA=r.absent.filter(s=>!s.isNew),nW=r.worked.filter(s=>s.isNew),oW=r.worked.filter(s=>!s.isNew);
     XLSX.utils.book_append_sheet(wb,sheet(BASE,nA.map(row)),'Absent - Last Month');XLSX.utils.book_append_sheet(wb,sheet(BASE,oA.map(row)),'Absent - Other');XLSX.utils.book_append_sheet(wb,sheet(BASE,nW.map(row)),'Worked - Last Month');XLSX.utils.book_append_sheet(wb,sheet(BASE,oW.map(row)),'Worked - Other');
     const hsw=sheet(['Hub','Last Mile Active','Worked','Absent','Absent Last Month','Absent Other','Absence %'],hs);hs.forEach((_,i)=>{const a=XLSX.utils.encode_cell({r:i+1,c:6});if(hsw[a])hsw[a].z='0.0%'});XLSX.utils.book_append_sheet(wb,hsw,'Hub Summary');
     XLSX.utils.book_append_sheet(wb,sheet([...BASE,'Reason'],r.ex.map(s=>[...row(s),s.why])),'Excluded')}
-  else{XLSX.utils.book_append_sheet(wb,sheet([...BASE,'Feedback'],listOf(v,'new').map(s=>[...row(s),fbOf(s)])),'Joined Last Month');XLSX.utils.book_append_sheet(wb,sheet([...BASE,'Feedback'],listOf(v,'old').map(s=>[...row(s),fbOf(s)])),'Other Stars');XLSX.utils.book_append_sheet(wb,sheet(['Hub','Last Mile Active','Absent','Joined Last Month','Other Stars','With Feedback','Without Feedback'],hs),'Hub Summary')}
+  else{XLSX.utils.book_append_sheet(wb,sheet([...BASE,'Feedback'],listOf(v,'new').map(s=>[...row(s),fbOf(s)])),'Joined Last Month');XLSX.utils.book_append_sheet(wb,sheet([...BASE,'Feedback'],listOf(v,'old').map(s=>[...row(s),fbOf(s)])),'Other Stars');XLSX.utils.book_append_sheet(wb,sheet(['Hub','Last Mile Active','Active (Got Work)','Absent','Absent Last Month','Absent Other','Absent With Feedback','Absent Without Feedback'],hs),'Hub Summary')}
   saveX(`${v==='v1'?'Absence Hubs':'Absence'} ${d}.xlsx`,wb)}
 
 /* events */
