@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IF -FLEET</title>
+<meta name="claude:search" content="Fleet absence dashboard for last-mile couriers (stars). Upload the active stars Excel and the OFD shipments Excel to see who worked and who was absent per hub, then add hub feedback to the final absence list. Dark and light red-gradient design with copy-to-clipboard and Excel download. Also called an attendance tracker or courier absence report.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23e30613%22/%3E%3Cstop offset=%22.6%22 stop-color=%22%23ff4757%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ff8a3d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2215%22 fill=%22url%28%23g%29%22/%3E%3Cg fill=%22%23fff%22%3E%3Crect x=%224%22 y=%2224%22 width=%229%22 height=%223%22 rx=%221.5%22 opacity=%22.75%22/%3E%3Crect x=%222%22 y=%2230%22 width=%2211%22 height=%223%22 rx=%221.5%22 opacity=%22.9%22/%3E%3Crect x=%226%22 y=%2236%22 width=%227%22 height=%223%22 rx=%221.5%22 opacity=%22.6%22/%3E%3Cpath d=%22M15 19h24a3 3 0 0 1 3 3v21H15a2 2 0 0 1-2-2V21a2 2 0 0 1 2-2z%22/%3E%3Cpath d=%22M43 26h8l7 8v7a2 2 0 0 1-2 2H43z%22/%3E%3C/g%3E%3Cpath d=%22M46 29h4.6l4.2 5H46z%22 fill=%22%23e30613%22/%3E%3Cpath d=%22M21 27l7-3.5 7 3.5v8l-7 3.5-7-3.5z%22 fill=%22none%22 stroke=%22%23e30613%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M21 27l7 3.5 7-3.5M28 30.5v8%22 fill=%22none%22 stroke=%22%23e30613%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3Cg fill=%22%23fff%22 stroke=%22%23e30613%22 stroke-width=%222.5%22%3E%3Ccircle cx=%2222%22 cy=%2244%22 r=%225%22/%3E%3Ccircle cx=%2250%22 cy=%2244%22 r=%225%22/%3E%3C/g%3E%3Cg fill=%22%23e30613%22%3E%3Ccircle cx=%2222%22 cy=%2244%22 r=%221.6%22/%3E%3Ccircle cx=%2250%22 cy=%2244%22 r=%221.6%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5d8de,#0a0b10);--pn:light-dark(#e9ebef,#14161e);--pn2:light-dark(#dfe2e7,#1b1e28);--ink:light-dark(#1a1d25,#eef0f6);--mu:light-dark(#4f5566,#9ba1b5);--ln:light-dark(#c3c8d0,#262a36);--red:#e30613;--red2:#ff4757;--cor:#ff7a3d;--teal:light-dark(#0c9f73,#2ad4a0);--amb:light-dark(#c77700,#ffb02e);--blu:light-dark(#2563eb,#5b9dff);--grad:linear-gradient(120deg,#e30613,#ff4757 55%,#ff8a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+.scroll{overflow:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{position:relative;overflow:hidden;background:linear-gradient(115deg,#14040a 0%,#3d0711 38%,#a3051a 72%,#e30613 100%);color:#fff;padding:16px clamp(16px,3vw,32px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hd::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);transform:translateX(-100%);animation:sheen 6s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{60%,100%{transform:translateX(100%)}}
+.brand{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+.logo{width:64px;height:64px;border-radius:16px;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:1;filter:drop-shadow(0 0 4px #ff3b4f) drop-shadow(0 0 18px rgba(255,59,79,.9)) brightness(1.1)}45%{opacity:1}55%{opacity:.35;filter:drop-shadow(0 0 0 transparent) brightness(.7)}70%{opacity:.4;filter:none}}
+.brand h1{margin:0;font-size:clamp(22px,3.4vw,34px);line-height:1.05;font-weight:900;letter-spacing:.2px;direction:ltr}
+.brand p{margin:4px 0 0;font-size:14px;opacity:.82;direction:ltr;text-align:right}
+.clock{position:relative;z-index:1;display:flex;align-items:center;gap:14px}
+.clock .t{text-align:left;direction:ltr}
+.clock .day{font-size:22px;font-weight:800;line-height:1.1}
+.clock .dt{font-size:14px;opacity:.85}
+.tg{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff}
+.tg:hover{background:rgba(255,255,255,.2)}
+</style>
+<header class="hd">
+  <div class="brand">
+    <img class="logo" alt="Bosta" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAM7klEQVR42u1deWxU1Rf+2mlLaQsVylbAn2wFCoIUSQrIjiwK1IBSUAHBDZGi4ooEZVGLBivELexGQQM0LCJRiiylBiiUArIoSFGWVssS1lLAafv9/jgZZ97Me6VA9zlfcpNO3333vTf3m3fvOfec7/oQIBReC1/9CpQACiWAQgmgUAIolAAKJYBCCaBQAiiUAAolgEIJoFACKJQACiWAQgmgUAIolAAKJYBCCaBQAiiUAAolgEIJoFACKJQACiWAoqLBz+ue+K67gEGDgIYNga1bge3bvZsBBOgVJSCAHDmS3LeP/+H6dXLJEvK+++g134NbqfwE8PEhH3qITE6mJS5cIBMSyEaNlACVqkRHk6tWkfn5LBJOniTffJMMC1MCVOjSsiU5bx559apnJ9vt8tp/+WXy4EFzIhw8SI4ZQwYGKgEqVKlfn3zvPfLMGfOO3bCB7N3bWT8sjJw0iTx1yrz+L7+QAwfKMKIEKMelWjVywgQyI8O8I9PSyNhY0mYzP79xY/KTT8iLFz3PLSgg164lH3hACVDuip8fOXw4uXu3eccfPUrGxQlBitJeu3bk0qXkv/96tnXtGrloEdm6tRKgXJQ+fciffzbv+OxscsYMMjz89tru0YP86Sfzts+dI2fOJBs2VAKUSenQgVy+nMzL8+ycnBxy7lyyRYs7v47NRg4ZQu7caU6EP/8kJ04kQ0OVAKVSwsLIOXPIy5c9OyMvj1y5Usy+4r5ucDD5wgvkkSPmRNi7l4yJUQKUaLHZyMWLzcfljRvJ/v1L/h7q1iXfeYc8ccLTr5CTQ3bqpAQosRIaSp4+7UmA5GSyTp3SvZcnnjD3L0yeXCEJUDFWA319gYAAz/936QIkJQGjRpkfL040bw58+SXwxRdAUJDn8SpVdDGoxEqNGuT584W7cZOTxedf3E6bevXIadPEsigM06bpEFBqBMjMNCdEfj65ejXZseOdXzMkhHzxRfKPP6zXDex2JUCZEGDePFnC/e47Yyc4cPUqOX8+GRl5exPOoUPJXbvMO/7YMSFGt27GuYASoJQJ4DjWu7f4+M1w5gz5/vuyRlCU6/TqRSYlmbd19iz5wQdkgwZSt21bMjdXCVAmBJg/3/NXGxsrPn8zZGSQL71EVq9u3n5UlPXbJDeXXLCAbNXK8xwlQDkhgOui0PjxsgZghvR0WTvw85P6TZqIc+nSJfP5xJo11va9EqAcEsBRatcmp0wxX90jyfXrxZ+fmWl+fPt247JxJSZA5QwK9fGRYoV+/aTc7vkaFl5OUa0aEBcnkb4zZgChocbjBQXm5+XlGT937CgOpu+/Bzp3VgKU/+B2P2DYMGDLFuCzz4CmTY3HMzKA8eOBRx4BkpOdRDh/HvjoI6B/f2DpUsBuN3ofY2KAjRuBRYuAVq00LLxcmoEPPmgdF3D6tGdcQEAAOWAAOXasp5+gZ0+ZH1jFAcTHO+MA1AwsYwK0a0cuW2Zuut1JXIDNRj76aOFxAHFxZPfu6ggqMwJkZUksv5npVlxxAcHB5Lhx1nEAp06pK7jcLQb171/8i0F165JTp5L//KOLQWVKALNfvN0uETkjRsjYXpL3EBFBfv65NRGnT1cCaECIEqDkQsIWLjQPCdu0qWTiAMyGgnfftQ4JK44laCXATYJCZ882DwotzjgAq8mgVVzA3r3koEEaFFpq5f77rc2/q1fFRGzZsnjeOo89Vrg5+MorGhZeZqUwB9CZM5IjWNQ4APfSs2fhcQHx8c64AE0MKePUsNhY69SwjIxbSw2LiiK//dY8NSw3V+Yh7nEBSoBykhwaF2cdB7B7tzEOwL044gLMlo8dcQGdO2tyaLkv4eHi+zczGUkZMvr0cdavVYt8+23ruICUFFk30PTwClZatJC1gJwc8zSypUtlAnfokHnH799PPvWUCkRUComYlSuLLhFz4gT5xhtkzZoqEVOpSv/+hYtEnT9PzppF3nOPikRVapm4ESOMMnHXrpFffy1r+14qE+dDgF4ljBgaKpE+DRtKdNCOHV6tE+l9BFCoVrBCCaBQAiiUAAolgBJAoQRQKAEU0C1jSg/t2gF9+wKHDwM//CBOSQW8IzewfXunnHtBgej2V0Q/enBwpVguLv0hoF8/oHZt/JeHP2SIZPdWJDz5JLBnj6Sh9+ypc4BbQmCg8XNAAGCzVZxvrHZtICFBhCOjooCZMyuuSGSZEMB9vK9o43+tWkD16s7P//tfxXuDlbt9Ax2CDdWqARERQJ06wJUrwJEjwLlztyYpGxQkHZKXB1y7BuTnF+1cf3+galVpw24Hrl41r1ejhlE+xtdXSHDxoghO3Lhhfl5QkFzDx0fu6do1T2USryRAQYEMAc88I/IuTZvKsJCXB5w9C6xZA8yeDRw7Zt1GgwaiENKrF9CihfxCr1wBjh6VNf9ly4ATJ8zPDQsDnn4aePhhea37+wvpDhwANm0C1q4FsrOl4yZMAKZMMQ5jdeoAO3fKc/z6KzByJHDyJP7TFx4wQGRmIiPlWn5+QE4O8NdfQEoKsGRJ4c9W6ayAadOM4Vi7dpnn/bnH93ftat7e6NHk8eOFn5+ZKeldZnsFWWX+uF67e3eyShXy779vHlf42mvSdmSkxBgWZau6gQO9KCTMnQBmO3+Y4fhxslkzY1uTJokpWVS4pnD7+ZGJiZ4bRJklhSxfLvWtFEldn8WxecSQIUW/r+zs4tnl5DaKbRowrVRfOT16SHEdQwEgPR348ENgwQIgLQ2oX19er3DZ8zc4WBxHADBwIDB3rtGCOHMGWLUKWL8eyMqSsC/X13WXLsChQ8DvvwNNmgAff+yUmd+zB3juOWDhQvm7alUgPFyGogUL5DWfkiJfW4cOzuvm5IiM/JYtwKefirKY415at5Zn2LcP2LAB2LwZ2L9fzg0Pd95XSAiQmyuCVF43BJCSh1erlrFegwbktm2e0bv168uvMTXVU9zR/VcUFSUx/u5qof7+MqS4JpgmJhoTQGw22Z8oOtr4/6ZNjfoAmZnW4hT+/pLV7J6RFBQkSayu2LGj5EUuyuUQkJsr3kGzut27kzduGOvHxEh91867dMk6srdzZ6OaV16epJFHREhUsGsKWEqKzBUK20P43nuNBMjKunmGcGiokDMqimzeXLyIkZGeRLLSMq7UO4YcPgwcPGh+bPdu54zagfBwoG1bo+2dmiqzdjOkpkpxwGYD2rcX7cCtW41DUdeu8jpPTweWLwf69LmzZ+vdG1ixQoac9HTxHO7dC/z2m+gT+voazcQycIiVPQEuXLBW8LTbxb529yS6K4BmZ1s7lAoKgFOnPG15Usy6bds8z6lZE4iNBX78UeYZ1ard+nONHQusWwcMHSqkDQ6Wew8KEr/BoEGeXlGv9APcfbfT7ndHcLBxsgQAly+bt+Hra04kHx+gXj1P0gHiJ+jbFxgxAhg+HIiONu4H5OcnHXn6NDB1atGfKSICiI83dvDGjeJTuHhR/AGdOgGDB4vfwatWA93nAHY7OXiwed1Ro4x5ffn5sqtndLTRfMzNtU7fbtvWKAdvt5vX9fOTbWEnTJAJmat5eeSIjNtWc4CQEGNbzz9vfMZNm2Ti5z4RzMoyTnBr1PDCSaBDbsW1U3x8RAHEPW37+HGZUAUEyGzePaM3KsozS3j7dmO91FQ5v2tX2Qhi4kSZqbt3zoEDRsURx0SvdWsjAa5cEVK4nj9livGac+aYJ666TkLLiADlYy2gcWNR505KEpdts2byanYfIxctAi5dkr/j42Wi5pg4tWkjdnZSEnD8uPgR+vUz+hLsdlERJ8Xeb97cOV6vWiW2/tmzYr+7Dj2ZmU4f/+XLxvWFkBBg9Wqx79PSgFmzZMhwRUwMkJgo/gCbTdTIExLKxRyg7N8A7maeFTZv9jS3pk8vuretoEA8h4AEcri/QRx1zO7HVQMwMNCYYOqOwYPFh+EIenFNRD18WFy/ZunqFy54yRAwdKjxwRcvJl9/3Vx80YG1a6136x43zlrhw3XoGD3aeF6bNtKumevXFYmJnvb5s89a13/8cecahZlAheuuJydPGuXmqlb1AgIEBMgevGlpotThyMnv1o386ivy4EHxjWdkyJc/bJi1to+jNGpEvvWWbPmekSESMUePkuvWka++aq3o5eMjzqaEBHECnTwpKmAZGaILNGqUuXfOx4ccM4bculXuNTtbFpUmTzZ2Yteu5DffiMbg2bNyTytWOHUFBw2SNjZulOf3qvTwwEDg+nXrdfP8fPGz3wpsNvHhO+IBcnOtfQyFxQPk5Uk8wM2CVfz9nWbj9evWsQAhIc57cn8mf3+5ThnFBmh6ODQvQKEEUCgBFEoAhRJAoQRQKAEUSgCFEkChBFAoARRKAIUSQKEEUCgBFEoAhRJAoQRQKAEUSgCFEkChBFAoARRKAIUSQKEEUFQ0/B99WLAdjHI9rAAAAABJRU5ErkJggg==">
+    <div><h1>Fleet acquisition absence</h1><p>Stars Attendance · Last Mile</p></div>
+  </div>
+  <div class="clock">
+    <div class="t"><div class="day" id="day"></div><div class="dt" id="dt"></div></div>
+    <button class="tg" id="theme" aria-label="تبديل الوضع الداكن والفاتح" title="داكن / فاتح">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;max-width:1440px;margin:0 auto;padding:24px clamp(16px,3vw,32px)}
+.side{position:sticky;top:16px;align-self:start;background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:12px}
+.gh{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;border-radius:12px;padding:12px 14px;min-height:48px;background:var(--grad);color:#fff;font-weight:800;direction:ltr}
+.gh svg{transition:transform .2s}.gh[aria-expanded=false] svg{transform:rotate(-90deg)}
+.sub{display:grid;gap:6px;padding:10px 4px 2px}
+.sub[hidden]{display:none}
+.sub a{display:flex;align-items:center;justify-content:space-between;gap:8px;direction:ltr;text-decoration:none;color:var(--ink);padding:10px 14px;min-height:44px;border-radius:10px;font-weight:700;border:1px solid transparent}
+.sub a:hover{background:var(--pn2)}
+.sub a.on{background:color-mix(in srgb,var(--red) 12%,transparent);border-color:color-mix(in srgb,var(--red) 35%,transparent);color:var(--red2)}
+.sub a small{font-weight:600;color:var(--mu);font-size:13px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}.sub{grid-template-columns:1fr 1fr}}
+</style>
+<div class="wrap">
+<nav class="side" aria-label="القائمة">
+  <button class="gh" id="gh" aria-expanded="true"><span>Stars Attendance</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="sub" id="sub">
+    <a href="#absence-hubs" data-v="v1"><span>Absence Hubs</span><small id="n-v1"></small></a>
+    <a href="#absence" data-v="v2"><span>Absence</span><small id="n-v2"></small></a>
+  </div>
+</nav>
+
+<main>
+<style>
+.vh{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.vh h2{margin:0;font-size:clamp(26px,3vw,36px);line-height:1.1;font-weight:900;direction:ltr;text-align:right}
+.vh p{margin:4px 0 0;color:var(--mu);max-width:70ch}
+.dfield{display:flex;align-items:center;gap:8px;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:6px 10px}
+.dfield b{font-size:14px;color:var(--mu)}
+.dfield input{border:0;background:transparent;font-size:16px;min-height:36px}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:18px}
+.src{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:14px}
+.src-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.src-h b{font-weight:800}.src-h span{font-size:13px;color:var(--mu);direction:ltr}
+.drop{display:grid;place-items:center;text-align:center;min-height:86px;border:2px dashed var(--ln);border-radius:12px;padding:12px;cursor:pointer;color:var(--mu);font-size:14px;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--red2);background:color-mix(in srgb,var(--red) 6%,transparent);color:var(--ink)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.src.ok .drop{border-style:solid;border-color:color-mix(in srgb,var(--teal) 55%,transparent)}
+.src-a{display:flex;gap:8px;margin-top:10px}
+.btn{border:1px solid var(--ln);background:var(--pn2);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700;font-size:14px}
+.btn:hover{border-color:var(--red2)}
+.btn.pr{background:var(--grad);color:#fff;border:0}
+.btn.gh2{background:transparent}
+.st{font-size:14px;margin-top:8px}
+.st .okl{color:var(--teal);font-weight:700;word-break:break-word}
+.st .warn{color:var(--red2);font-weight:700}
+.st details{margin-top:6px}.st summary{cursor:pointer;color:var(--mu)}
+.maps{display:grid;gap:6px;margin-top:6px}
+.maps label{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:center;gap:8px;font-size:13px;color:var(--mu)}
+.maps select{min-height:38px;border:1px solid var(--ln);border-radius:8px;background:var(--pn2);padding:4px 8px;font-size:14px;direction:ltr}
+.rules{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin-bottom:18px}
+.rules summary{cursor:pointer;font-weight:800}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.rg label{display:grid;gap:4px;font-size:14px;font-weight:700;direction:ltr;text-align:left}
+.rg textarea{min-height:96px;border:1px solid var(--ln);border-radius:10px;background:var(--pn2);padding:8px;font-size:15px;direction:ltr;resize:vertical}
+.empty{background:var(--pn);border:1px dashed var(--ln);border-radius:18px;padding:32px 20px;text-align:center;color:var(--mu)}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+</style>
+
+<section id="v1" class="view">
+  <div class="vh">
+    <div><h2>Absence Hubs</h2><p>ارفع ملف المناديب الناشطة وملف OFD. هيتفلتر المناديب على Last Mile بس، ويطلع مين اشتغل ومين ناشط ومستلمش شغل (غياب).</p></div>
+    <label class="dfield"><b>DATE</b><input type="date" id="d1"></label>
+  </div>
+  <div class="srcs">
+    <div class="src" data-slot="stars"><div class="src-h"><b>ملف المناديب الناشطة</b><span>Stars Excel</span></div><label class="drop"><input type="file" accept=".xlsx,.xls,.xlsm,.csv"><span>اسحب الملف هنا أو اضغط للاختيار</span></label><div class="src-a"><button class="btn" data-act="paste">لصق من الإكسيل</button><button class="btn gh2" data-act="clear">مسح</button></div><div class="st"></div></div>
+    <div class="src" data-slot="ofd1"><div class="src-h"><b>ملف شحنات OFD</b><span>OFD Excel</span></div><label class="drop"><input type="file" accept=".xlsx,.xls,.xlsm,.csv"><span>اسحب الملف هنا أو اضغط للاختيار</span></label><div class="src-a"><button class="btn" data-act="paste">لصق من الإكسيل</button><button class="btn gh2" data-act="clear">مسح</button></div><div class="st"></div></div>
+  </div>
+  <details class="rules" id="rules"><summary>قواعد فلترة Last Mile (المستبعد لو الخانة فيها أي كلمة من دول)</summary>
+    <div class="rg">
+      <label>Hub<textarea data-r="hub"></textarea></label>
+      <label>Contractor<textarea data-r="contractor"></textarea></label>
+      <label>Full Name<textarea data-r="name"></textarea></label>
+      <label>Vehicle Type<textarea data-r="vehicle"></textarea></label>
+    </div>
+    <div class="src-a"><button class="btn" id="rreset">رجوع للقواعد الأساسية</button></div>
+  </details>
+  <div class="empty" id="empty-v1"><b>مستني الملفين</b>ارفع ملف المناديب وملف OFD، أو الصقهم من الإكسيل، والنتيجة هتظهر هنا على طول.<div class="src-a" style="justify-content:center;margin-top:14px"><button class="btn pr" data-demo>جرّب ببيانات تجريبية</button></div></div>
+  <div class="res" id="res-v1" hidden></div>
+</section>
+
+<section id="v2" class="view" hidden>
+  <div class="vh">
+    <div><h2>Absence</h2><p>الأبديت الأخير: ملف المناديب الناشطة (فيه Hub Feedback) + ملف OFD حديث. النتيجة متقسمة نصين: اللي انضموا خلال آخر شهر، وباقي المناديب. اللي استلم شغل بيفضل في النتيجة والفيدباك قدامه Active.</p></div>
+    <label class="dfield" title="الشهر بيتحسب لحد التاريخ ده"><b>DATE</b><input type="date" id="d2"></label>
+  </div>
+  <div class="srcs">
+    <div class="src" data-slot="stars2"><div class="src-h"><b>ملف المناديب الناشطة + Hub Feedback</b><span>Stars + Feedback Excel</span></div><label class="drop"><input type="file" accept=".xlsx,.xls,.xlsm,.csv"><span>اسحب الملف هنا أو اضغط للاختيار</span></label><div class="src-a"><button class="btn" data-act="paste">لصق من الإكسيل</button><button class="btn gh2" data-act="clear">مسح</button></div><div class="st"></div></div>
+    <div class="src" data-slot="ofd2"><div class="src-h"><b>ملف OFD الحديث</b><span>Latest OFD Excel</span></div><label class="drop"><input type="file" accept=".xlsx,.xls,.xlsm,.csv"><span>اسحب الملف هنا أو اضغط للاختيار</span></label><div class="src-a"><button class="btn" data-act="paste">لصق من الإكسيل</button><button class="btn gh2" data-act="clear">مسح</button></div><div class="st"></div></div>
+  </div>
+  <div class="empty" id="empty-v2"><b>مستني ملف المناديب وملف OFD الحديث</b>ملف المناديب فيه خانة Hub Feedback، والفيدباك هيظهر قدام كل مندوب على طول.<div class="src-a" style="justify-content:center;margin-top:14px"><button class="btn pr" data-demo>جرّب ببيانات تجريبية</button></div></div>
+  <div class="res" id="res-v2" hidden></div>
+</section>
+</main>
+</div>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:14px 16px}
+.stat span{display:block;font-size:13px;color:var(--mu);font-weight:700}
+.stat b{display:block;font-size:34px;line-height:1.15;font-weight:900;direction:ltr;text-align:right}
+.stat small{color:var(--mu);font-size:13px}
+.stat.hero{background:var(--grad);border:0;color:#fff}.stat.hero span,.stat.hero small{color:rgba(255,255,255,.85)}
+.c-teal b{color:var(--teal)}.c-amb b{color:var(--amb)}.c-blu b{color:var(--blu)}.c-red b{color:var(--red2)}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:18px}
+.card h3{margin:0 0 12px;font-size:20px;font-weight:800}
+.hubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 24px;max-height:340px;overflow:auto}
+.hub{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;align-items:center;gap:10px;border:0;background:transparent;padding:6px 4px;border-radius:8px;text-align:right;min-height:40px}
+.hub:hover,.hub.on{background:var(--pn2)}
+.hub .n{font-weight:700;font-size:14px;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hub .bar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--teal) 25%,transparent);overflow:hidden}
+.hub .bar i{display:block;height:100%;background:var(--grad);border-radius:99px}
+.hub .v{font-size:13px;color:var(--mu);direction:ltr;white-space:nowrap}
+.hub .v b{color:var(--ink)}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tb input,.tb select{min-height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--pn2);padding:6px 12px;font-size:16px}
+.tb input{flex:1 1 200px}.tb select{flex:0 1 200px;direction:ltr}
+.seg{display:flex;background:var(--pn2);border:1px solid var(--ln);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 14px;min-height:40px;font-weight:700;font-size:14px;color:var(--mu)}
+.seg button.on{background:var(--pn);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button.on.a{color:var(--red2)}.seg button.on.w{color:var(--teal)}
+.cnt{font-size:13px;color:var(--mu);margin:0 0 8px}
+.tw{direction:ltr;max-height:62vh;border:1px solid var(--ln);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;direction:ltr}
+th{position:sticky;top:0;background:var(--pn2);text-align:left;font-weight:800;padding:10px;border-bottom:1px solid var(--ln);white-space:nowrap;z-index:1}
+td{padding:8px 10px;border-bottom:1px solid var(--ln);white-space:nowrap;text-align:left}
+tr:hover td{background:color-mix(in srgb,var(--red) 4%,transparent)}
+tr.sel td{background:color-mix(in srgb,var(--red) 9%,transparent)}
+td.fbc{white-space:normal;min-width:220px;direction:auto;text-align:start;outline:none;border-left:2px solid color-mix(in srgb,var(--amb) 50%,transparent);text-align:right}
+td.fbc:empty::before{content:"—";color:var(--mu)}
+td.fbc:focus{background:color-mix(in srgb,var(--amb) 12%,transparent)}
+td.why{color:var(--red2);font-weight:700}
+td.fbc.act{color:var(--teal);font-weight:800}
+.ck{width:18px;height:18px;accent-color:var(--red)}
+.note{font-size:13px;color:var(--mu);margin-top:8px}
+.grh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.grh h3{margin:0;display:flex;align-items:center;gap:10px}.grh p{margin:0;color:var(--mu);font-size:14px}
+.pill{display:inline-block;min-width:2.2em;text-align:center;padding:2px 10px;border-radius:99px;color:#fff;font-size:15px;background:var(--grad)}.grp.new .pill{background:linear-gradient(120deg,#0c9f73,#2ad4a0)}.grp.new h3{color:var(--teal)}
+.grp.new{border-color:color-mix(in srgb,var(--teal) 40%,var(--ln))}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;transition:.25s;z-index:20;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:30}
+.modal[hidden]{display:none}
+.mbox{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:18px;width:min(720px,100%)}
+.mbox h3{margin:0 0 6px}.mbox p{margin:0 0 10px;color:var(--mu);font-size:14px}
+.mbox textarea{width:100%;min-height:240px;border:1px solid var(--ln);border-radius:12px;background:var(--pn2);padding:10px;font-size:14px;direction:ltr;white-space:pre}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <h3 id="mt">لصق من الإكسيل</h3>
+  <p>انسخ الجدول من الإكسيل (ومعاه صف العناوين) والصقه هنا.</p>
+  <textarea id="pt" placeholder="Star Id	Full Name	Hub	..."></textarea>
+  <div class="src-a"><button class="btn pr" id="pok">استخدام البيانات</button><button class="btn gh2" id="pcancel">إلغاء</button></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=v=>String(v??'').toLowerCase().replace(/[^a-z0-9؀-ۿ]/g,'');
+const nid=v=>String(v??'').trim().replace(/\.0+$/,'').replace(/\s+/g,'').toLowerCase();
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const p2=n=>String(n).padStart(2,'0');
+const fmtD=d=>`${p2(d.getDate())}-${MON[d.getMonth()]}-${d.getFullYear()}`;
+const fmtU=d=>`${p2(d.getUTCDate())}-${MON[d.getUTCMonth()]}-${d.getUTCFullYear()}`;
+const cell=v=>{if(v==null)return'';if(v instanceof Date)return isNaN(v)?'':fmtD(new Date(v.getTime()+6e4));if(typeof v==='number')return Number.isInteger(v)?v.toLocaleString('en-US',{useGrouping:false}):String(v);return String(v).trim()};
+const parseD=v=>{if(v==null||v==='')return null;if(v instanceof Date){if(isNaN(v))return null;const d=new Date(v.getTime()+6e4);return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+  if(typeof v==='number'){if(v<1||v>100000)return null;const d=new Date(Date.UTC(1899,11,30)+Math.round(v*864e5));return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())}
+  const s=String(v).trim();let m;
+  if(m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))return new Date(+m[1],m[2]-1,+m[3]);
+  if(m=s.match(/^(\d{1,2})[-\s]([A-Za-z]{3})[A-Za-z]*[-\s,]+(\d{4})/)){const i=MON.findIndex(x=>x.toLowerCase()===m[2].toLowerCase());if(i>=0)return new Date(+m[3],i,+m[1])}
+  if(m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/)){let a=+m[1],b=+m[2],y=+m[3];if(y<100)y+=2000;if(b>12&&a<=12)[a,b]=[b,a];return new Date(y,b-1,a)}
+  if(/^\d{5}(\.\d+)?$/.test(s))return parseD(+s);const t=Date.parse(s);if(isNaN(t))return null;const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const fmtJ=v=>{if(v instanceof Date)return cell(v);if(typeof v==='number'&&v>20000&&v<80000)return fmtU(new Date(Date.UTC(1899,11,30)+Math.round(v*864e5)));const s=cell(v),m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?fmtD(new Date(+m[1],m[2]-1,+m[3])):s};
+
+/* column detection */
+const STAR={id:{ex:['starid','starsid','id','courierid','driverid'],inc:['starid']},name:{ex:['fullname','starname','name','couriername'],inc:['fullname','starname']},hub:{ex:['hub','hubname','starhub'],inc:['hub']},fawry:{ex:['starfawryid','fawryid'],inc:['fawry']},joined:{ex:['joinedat','joined','joindate','joiningdate'],inc:['joined']},vehicle:{ex:['vehicletype','vehicle'],inc:['vehicle']},contractor:{ex:['contractor','contractorname'],inc:['contractor']}};
+const OFD={id:{ex:['starid','starsid','courierid','driverid','assignedstarid'],inc:['starid','courierid']},name:{ex:['starname','star','couriername','courier','fullname','drivername','assignedstar'],inc:['starname','couriername']}};
+const FB={id:{ex:['starid','starsid','id','courierid'],inc:['starid']},name:{ex:['fullname','starname','name','star','couriername'],inc:['fullname','starname']},fb:{ex:['feedback','hubfeedback','reason','comment','comments','notes','note','status'],inc:['feedback','reason','comment','سبب','ملاحظ','فيدباك']}};
+const STAR2={...STAR,fb:{ex:['hubfeedback','feedback','reason','comment','comments','notes'],inc:['feedback','reason','سبب','ملاحظ','فيدباك']}};
+const KIND={stars:STAR,stars2:STAR2,ofd1:OFD,ofd2:OFD,fb:FB};
+const LBL={id:'Star Id',name:'الاسم',hub:'Hub',fawry:'Star Fawry Id',joined:'Joined At',vehicle:'Vehicle Type',contractor:'Contractor',fb:'Feedback'};
+const detect=(hs,f)=>{const n=hs.map(norm);for(const a of f.ex){const i=n.indexOf(a);if(i>=0)return i}for(const a of f.inc){const i=n.findIndex(h=>h.includes(a));if(i>=0)return i}return -1};
+function toTable(aoa,kind){let bi=0,bs=-1;for(let i=0;i<Math.min(20,aoa.length);i++){const hs=(aoa[i]||[]).map(cell);const s=Object.values(kind).filter(f=>detect(hs,f)>=0).length;if(s>bs){bs=s;bi=i}}
+  const headers=(aoa[bi]||[]).map((h,i)=>cell(h)||('Col '+(i+1)));const rows=aoa.slice(bi+1).filter(r=>r&&r.some(v=>cell(v)!==''));const map={};for(const k in kind)map[k]=detect(headers,kind[k]);return{headers,rows,map,score:bs}}
+const ok=(slot,t)=>{const m=t.map;if(slot==='fb')return(m.id>=0||m.name>=0)&&m.fb>=0;return m.id>=0||m.name>=0};
+
+/* state */
+const S={stars:null,stars2:null,ofd1:null,ofd2:null,fb:null};
+const R={v1:null,v2:null};
+const U={v1:{tab:'absent',q:'',hub:'',sel:new Set()},v2:{tab:'absent',q:'',hub:'',sel:new Set()}};
+const edits=new Map();
+const DEF={hub:['FM','Box','SF-Reverse','03','Middle'],contractor:['Owned Fleet','SuperJet','Bosta Fleet','Middle Mile'],name:['FM','Box','MM-'],vehicle:['Jumbo','Dababa','NKR','Truck']};
+let RU=DEF;try{const s=JSON.parse(localStorage.getItem('iff-rules'));if(s&&s.hub)RU=s}catch(e){}
+const fillRules=()=>$$('[data-r]').forEach(t=>t.value=(RU[t.dataset.r]||[]).join('\n'));
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`};
+$('#d1').value=today();$('#d2').value=today();
+const dval=id=>{const v=$(id).value;if(!v)return fmtD(new Date());const[y,m,d]=v.split('-');return fmtD(new Date(+y,m-1,+d))};
+
+/* toast / copy / download */
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+async function copy(text,n){try{await navigator.clipboard.writeText(text)}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}toast(`تم نسخ ${n} مندوب ✓`)}
+let dl=null;try{window.claude&&window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
+async function saveX(name,wb){const arr=XLSX.write(wb,{bookType:'xlsx',type:'array'});const blob=new Blob([arr],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  if(dl){try{await dl.save({filename:name,data:blob});toast('تم تحميل ملف الإكسيل ✓')}catch(e){if(e&&e.code==='declined')return;toast('تعذر التحميل هنا، استخدم "نسخ الكل" والصق في الإكسيل')}return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('جاري التحميل…')}catch(e){toast('التحميل غير متاح هنا')}}
+
+/* loading */
+async function loadFile(slot,file){try{const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});let best=null;
+  for(const n of wb.SheetNames){const aoa=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''});const t=toTable(aoa,KIND[slot]);if(!best||t.score>best.score||(t.score===best.score&&t.rows.length>best.rows.length))best=t}
+  best.src=file.name;setSlot(slot,best)}catch(e){toast('تعذر قراءة الملف: '+e.message)}}
+function fromText(slot,txt){const lines=txt.replace(/\r/g,'').split('\n').filter(l=>l.trim());if(lines.length<2){toast('الصق صف العناوين ومعاه صف واحد على الأقل');return false}
+  const sep=lines[0].includes('\t')?'\t':',';const t=toTable(lines.map(l=>l.split(sep)),KIND[slot]);t.src='بيانات ملصوقة';setSlot(slot,t);return true}
+function setSlot(slot,t){S[slot]=t;if(slot==='stars2')edits.clear();if(t&&!ok(slot,t))toast('مش لاقي عمود الربط، اختاره من "أعمدة الربط"');renderSlots();run()}
+function renderSlots(){$$('.src').forEach(c=>{const slot=c.dataset.slot,t=S[slot],st=c.querySelector('.st');c.classList.toggle('ok',!!t);
+  if(!t){st.innerHTML='';return}const good=ok(slot,t);
+  st.innerHTML=`<div class="okl">✓ ${esc(t.src)} — ${t.rows.length.toLocaleString('en-US')} صف</div>${good?'':'<div class="warn">اختار عمود الربط من القائمة تحت</div>'}
+  <details ${good?'':'open'}><summary>أعمدة الربط</summary><div class="maps">${Object.keys(KIND[slot]).map(k=>`<label>${LBL[k]}<select data-slot="${slot}" data-f="${k}"><option value="-1">—</option>${t.headers.map((h,i)=>`<option value="${i}"${i===t.map[k]?' selected':''}>${esc(h)}</option>`).join('')}</select></label>`).join('')}</div></details>`})}
+
+/* compute */
+const reason=s=>{for(const[f,l]of[['hub','Hub'],['contractor','Contractor'],['name','Full Name'],['vehicle','Vehicle Type']]){const v=s[f].toLowerCase();for(const tok of RU[f]||[])if(tok&&v.includes(tok.toLowerCase()))return`${l}: ${tok}`}return''};
+function starsList(slot){const t=S[slot],m=t.map,g=(r,k)=>m[k]>=0?cell(r[m[k]]):'';const lm=[],ex=[],seen=new Set();
+  for(const r of t.rows){const s={id:g(r,'id'),name:g(r,'name'),hub:g(r,'hub'),fawry:g(r,'fawry'),joined:'',vehicle:g(r,'vehicle'),contractor:g(r,'contractor'),fb:m.fb>=0?g(r,'fb'):''};if(m.joined>=0){const raw=r[m.joined];s.jd=parseD(raw);s.joined=s.jd?fmtD(s.jd):cell(raw)}
+    if(!s.id&&!s.name)continue;s.nk=norm(s.name);s.k=nid(s.id)||('n:'+s.nk);if(seen.has(s.k))continue;seen.add(s.k);s.why=reason(s);(s.why?ex:lm).push(s)}
+  return{lm,ex,total:seen.size}}
+function sets(t){const ids=new Set(),names=new Set(),m=t.map;for(const r of t.rows){if(m.id>=0){const v=nid(cell(r[m.id]));if(v)ids.add(v)}if(m.name>=0){const v=norm(cell(r[m.name]));if(v)names.add(v)}}return{ids,names}}
+const did=(s,o)=>(s.id&&o.ids.has(nid(s.id)))||(s.nk&&o.names.has(s.nk));
+function byHub(lm,abs){const h=new Map();for(const s of lm){const k=s.hub||'—';const o=h.get(k)||{hub:k,total:0,abs:0,fb:0,nw:0};o.total++;h.set(k,o)}for(const s of abs){const o=h.get(s.hub||'—');o.abs++;if(fbOf(s))o.fb++;if(s.isNew)o.nw++}return[...h.values()].sort((a,b)=>b.abs-a.abs||b.total-a.total)}
+const refD=(id='#d2')=>{const v=$(id).value;if(!v){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}const[y,m,d]=v.split('-');return new Date(+y,m-1,+d)};
+const monthBack=r=>{const d=new Date(r.getFullYear(),r.getMonth()-1,r.getDate());return d.getMonth()===(r.getMonth()+11)%12?d:new Date(r.getFullYear(),r.getMonth(),0)};
+function run(){
+  R.v1=null;R.v2=null;
+  if(S.stars&&ok('stars',S.stars)&&S.ofd1&&ok('ofd1',S.ofd1)){const st=starsList('stars'),o=sets(S.ofd1),w=[],a=[];for(const s of st.lm)(did(s,o)?w:a).push(s);const ref=refD('#d1'),start=monthBack(ref);for(const s of st.lm)s.isNew=!!(s.jd&&s.jd>=start);
+    R.v1={...st,worked:w,absent:a,ref,start,hasJ:S.stars.map.joined>=0,hubs:byHub(st.lm,a),ofdRows:S.ofd1.rows.length}}
+  if(S.stars2&&ok('stars2',S.stars2)&&S.ofd2&&ok('ofd2',S.ofd2)){const st=starsList('stars2'),o=sets(S.ofd2),w=[],a=[];for(const s of st.lm)(did(s,o)?w:a).push(s);
+    const ref=refD(),start=monthBack(ref);for(const s of st.lm)s.isNew=!!(s.jd&&s.jd>=start);for(const s of w)s.active=true;
+    R.v2={...st,worked:w,absent:a,all:[...a,...w],newA:a.filter(s=>s.isNew),oldA:a.filter(s=>!s.isNew),noDate:a.filter(s=>!s.jd).length,ref,start,hubs:byHub(st.lm,a),hasFb:S.stars2.map.fb>=0,hasJ:S.stars2.map.joined>=0}}
+  for(const v of['v1','v2']){U[v].sel.clear();render(v)}}
+
+/* render */
+const BASE=['DATE','Star Id','Full Name','Hub','Star Fawry Id','Joined At','Vehicle Type','Contractor'];
+const fbOf=s=>edits.has(s.k)?edits.get(s.k):s.active?'Active':(s.fb||'');
+const cols=v=>v==='v2'?[...BASE,'Feedback']:U.v1.tab==='excluded'?[...BASE,'Reason']:BASE;
+const vals=(v,s)=>{const b=[dval(v==='v1'?'#d1':'#d2'),s.id,s.name,s.hub,s.fawry,s.joined,s.vehicle,s.contractor];if(v==='v2')b.push(fbOf(s));else if(U.v1.tab==='excluded')b.push(s.why);return b};
+const listOf=(v,g)=>{const r=R[v];const L=v==='v2'?r.all:r[{absent:'absent',worked:'worked',excluded:'ex'}[U.v1.tab]];return g==='new'?L.filter(s=>s.isNew):g==='old'?L.filter(s=>!s.isNew):L};
+const noDate=(v,L)=>L.filter(s=>!s.jd).length;
+const shown=(v,g)=>{const u=U[v],q=u.q.trim().toLowerCase();return listOf(v,g).filter(s=>(!u.hub||(s.hub||'—')===u.hub)&&(!q||[s.id,s.name,s.hub,s.contractor,s.fawry,s.vehicle,v==='v2'?fbOf(s):''].some(x=>String(x).toLowerCase().includes(q))))};
+const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
+const n=x=>x.toLocaleString('en-US');
+const cntTxt=(v,g)=>{const u=U[v],L=listOf(v,g),k=L.filter(s=>u.sel.has(s.k)).length;return`عرض ${n(shown(v,g).length)} من ${n(L.length)}${k?` · محدد ${n(k)}`:''}`};
+const BTNS='<button class="btn pr" data-c="all">نسخ الكل</button><button class="btn" data-c="sel">نسخ المحدد</button><button class="btn" data-c="ids">نسخ Star IDs</button>';
+const bd=d=>`<bdi dir="ltr">${fmtD(d)}</bdi>`;
+const GL={new:'انضموا خلال آخر شهر',old:'باقي المناديب'};
+const groups=v=>v==='v1'&&U.v1.tab==='excluded'?['']:['new','old'];
+function render(v){const r=R[v],box=$('#res-'+v);$('#n-'+v).textContent=r?n(r.absent.length)+' غياب':'';
+  if(!r){box.hidden=true;$('#empty-'+v).hidden=false;box.innerHTML='';return}box.hidden=false;$('#empty-'+v).hidden=true;const u=U[v];
+  const st=v==='v1'?[
+    {l:'غياب (ناشط ومستلمش شغل)',n:n(r.absent.length),s:pct(r.absent.length,r.lm.length)+'% من Last Mile',c:'hero'},
+    {l:'اشتغلوا بالفعل',n:n(r.worked.length),s:pct(r.worked.length,r.lm.length)+'% حضور',c:'c-teal'},
+    {l:'Last Mile ناشط',n:n(r.lm.length),s:'بعد الفلترة',c:'c-blu'},
+    {l:'مستبعد (مش Last Mile)',n:n(r.ex.length),s:'من '+n(r.total)+' في الملف',c:'c-amb'},
+    {l:'غياب جدد (آخر شهر)',n:n(r.absent.filter(s=>s.isNew).length),s:'و '+n(r.absent.filter(s=>!s.isNew).length)+' من باقي المناديب',c:'c-red'}]:[
+    {l:'غياب نهائي',n:n(r.absent.length),s:pct(r.absent.length,r.lm.length)+'% من Last Mile',c:'hero'},
+    {l:'Active (استلموا شغل)',n:n(r.worked.length),s:'الفيدباك قدامهم Active',c:'c-amb'},
+    {l:'انضموا خلال آخر شهر',n:n(listOf(v,'new').length),s:'من '+bd(r.start),c:'c-teal'},
+    {l:'باقي المناديب',n:n(listOf(v,'old').length),s:'قبل '+bd(r.start),c:'c-blu'},
+    {l:'غياب بدون فيدباك',n:n(r.absent.filter(s=>!fbOf(s)).length),s:r.hasFb?'محتاجين متابعة':'مفيش خانة Feedback في الملف',c:'c-red'}];
+  const mx=Math.max(1,...r.hubs.map(h=>h.abs));
+  const hubs=r.hubs.map(h=>`<button class="hub${u.hub===h.hub?' on':''}" data-hub="${esc(h.hub)}" title="${esc(h.hub)}"><span class="n">${esc(h.hub)}</span><span class="bar"><i style="width:${v==='v1'?pct(h.abs,h.total):h.abs/mx*100}%"></i></span><span class="v"><b>${h.abs}</b> / ${h.total} · ${pct(h.abs,h.total)}% · شهر ${h.nw}</span></button>`).join('');
+  const filt=`<input type="search" data-q placeholder="بحث بالاسم أو Star Id أو Hub…" value="${esc(u.q)}"><select data-h><option value="">كل الـ Hubs</option>${r.hubs.map(h=>`<option${u.hub===h.hub?' selected':''}>${esc(h.hub)}</option>`).join('')}</select>`;
+  const tw=g=>`<p class="cnt" data-cnt="${g}"></p><div class="tw scroll" data-tw="${g}"></div>`;
+  const gcards=()=>['new','old'].map(g=>{const L=listOf(v,g),nd=g==='old'?noDate(v,L):0;const ac=v==='v2'?L.filter(s=>s.active).length:0;return`<div class="card grp ${g}" data-g="${g}"><div class="grh"><h3>${GL[g]} <span class="pill">${n(L.length)}</span></h3><p>${v==='v2'?`غياب ${n(L.length-ac)} · Active ${n(ac)} · `:''}${g==='new'?`Joined At من ${bd(r.start)} لحد ${bd(r.ref)}`:`Joined At قبل ${bd(r.start)}${nd?` · منهم ${n(nd)} من غير تاريخ`:''}`}</p></div><div class="tb">${BTNS}</div>${tw(g)}</div>`}).join('');
+  const jw=r.hasJ?'':'<div class="note" style="color:var(--red2)">مش لاقي عمود Joined At في ملف المناديب، اختاره من "أعمدة الربط" عشان التقسيم يشتغل.</div>';
+  let body;
+  if(v==='v1')body=u.tab!=='excluded'?`<div class="card"><div class="seg">${[['absent','الغياب',r.absent.length,'a'],['worked','اشتغلوا',r.worked.length,'w'],['excluded','المستبعدين',r.ex.length,'']].map(([k,l,c,cl])=>`<button data-tab="${k}" class="${cl}${u.tab===k?' on':''}">${l} (${n(c)})</button>`).join('')}</div>
+    <div class="tb">${filt}</div><div class="tb" style="margin:0"><button class="btn pr" data-c="both">نسخ ${u.tab==='absent'?'الغياب':'اللي اشتغلوا'} كامل (النصين)</button><button class="btn" data-c="xlsx">تحميل Excel</button></div>${jw}</div>${gcards()}`
+  :`<div class="card" data-g=""><div class="seg">${[['absent','الغياب',r.absent.length,'a'],['worked','اشتغلوا',r.worked.length,'w'],['excluded','المستبعدين',r.ex.length,'']].map(([k,l,c,cl])=>`<button data-tab="${k}" class="${cl}${u.tab===k?' on':''}">${l} (${n(c)})</button>`).join('')}</div>
+    <div class="tb">${filt}</div><div class="tb">${BTNS}<button class="btn" data-c="xlsx">تحميل Excel</button></div>${tw('')}</div>`;
+  else body=`<div class="card"><h3>النتيجة النهائية</h3><div class="tb">${filt}</div><div class="tb" style="margin:0"><button class="btn pr" data-c="both">نسخ النتيجة كاملة (النصين)</button><button class="btn" data-c="xlsx">تحميل Excel</button></div>${jw}</div>`+gcards()
+    +'<div class="note">تقدر تكتب أو تعدّل الفيدباك مباشرة في خانة Feedback، والتعديل بيدخل في النسخ والتحميل.</div>';
+  box.innerHTML=`<div class="stats">${st.map(x=>`<div class="stat ${x.c}"><span>${x.l}</span><b>${x.n}</b><small>${x.s}</small></div>`).join('')}</div>
+  <div class="card"><h3>الغياب حسب الـ Hub</h3><div class="hubs">${hubs}</div><div class="note">${v==='v1'?'الشريط = نسبة الغياب من مناديب الـ Hub':'الشريط = عدد الغياب مقارنة بأعلى Hub'} · "شهر" = غياب من اللي انضموا خلال آخر شهر. اضغط على أي Hub عشان تفلتر الجدول.</div></div>${body}`;
+  groups(v).forEach(g=>table(v,g))}
+function table(v,g){const box=$('#res-'+v);if(!R[v])return;const u=U[v],L=shown(v,g),c=cols(v);
+  box.querySelector(`[data-cnt="${g}"]`).textContent=cntTxt(v,g);
+  const all=L.length&&L.every(s=>u.sel.has(s.k));
+  box.querySelector(`[data-tw="${g}"]`).innerHTML=L.length?`<table><thead><tr><th><input type="checkbox" class="ck" data-all aria-label="تحديد الكل"${all?' checked':''}></th>${c.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${L.map(s=>{const x=vals(v,s);return`<tr data-k="${esc(s.k)}"${u.sel.has(s.k)?' class="sel"':''}><td><input type="checkbox" class="ck"${u.sel.has(s.k)?' checked':''} aria-label="تحديد"></td>${x.map((y,i)=>c[i]==='Feedback'?`<td class="fbc${s.active&&!edits.has(s.k)?' act':''}" contenteditable="true" dir="auto">${esc(y)}</td>`:c[i]==='Reason'?`<td class="why">${esc(y)}</td>`:`<td>${esc(y)}</td>`).join('')}</tr>`}).join('')}</tbody></table>`:'<p class="note" style="padding:12px;margin:0">مفيش مناديب هنا.</p>'}
+const tsv=(c,rows)=>[c,...rows].map(r=>r.map(x=>String(x??'').replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n');
+const MI=Object.fromEntries(MON.map((m,i)=>[m,i]));
+const xv=v=>{if(typeof v!=='string')return v;if(/^[1-9]\d{0,14}$/.test(v))return{t:'n',v:+v,z:'0'};const m=v.match(/^(\d{2})-([A-Z][a-z]{2})-(\d{4})$/);if(m&&MI[m[2]]!=null)return{t:'n',v:(Date.UTC(+m[3],MI[m[2]],+m[1])-Date.UTC(1899,11,30))/864e5,z:'dd-mmm-yyyy'};return v};
+const sheet=(c,rows,w)=>{const ws=XLSX.utils.aoa_to_sheet([c,...rows.map(r=>r.map(xv))]);ws['!cols']=c.map((h,i)=>({wch:w?.[i]||Math.min(45,Math.max(h.length+2,...rows.slice(0,300).map(r=>String(r[i]??'').length+2)))}));ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:rows.length,c:c.length-1}})};return ws};
+function exportX(v){const r=R[v],wb=XLSX.utils.book_new(),d=dval(v==='v1'?'#d1':'#d2');const row=s=>[d,s.id,s.name,s.hub,s.fawry,s.joined,s.vehicle,s.contractor];
+  const hs=r.hubs.map(h=>v==='v1'?[h.hub,h.total,h.total-h.abs,h.abs,h.nw,h.abs-h.nw,pct(h.abs,h.total)/100]:[h.hub,h.total,h.total-h.abs,h.abs,h.nw,h.abs-h.nw,h.fb,h.abs-h.fb]);
+  if(v==='v1'){const nA=r.absent.filter(s=>s.isNew),oA=r.absent.filter(s=>!s.isNew),nW=r.worked.filter(s=>s.isNew),oW=r.worked.filter(s=>!s.isNew);
+    XLSX.utils.book_append_sheet(wb,sheet(BASE,nA.map(row)),'Absent - Last Month');XLSX.utils.book_append_sheet(wb,sheet(BASE,oA.map(row)),'Absent - Other');XLSX.utils.book_append_sheet(wb,sheet(BASE,nW.map(row)),'Worked - Last Month');XLSX.utils.book_append_sheet(wb,sheet(BASE,oW.map(row)),'Worked - Other');
+    const hsw=sheet(['Hub','Last Mile Active','Worked','Absent','Absent Last Month','Absent Other','Absence %'],hs);hs.forEach((_,i)=>{const a=XLSX.utils.encode_cell({r:i+1,c:6});if(hsw[a])hsw[a].z='0.0%'});XLSX.utils.book_append_sheet(wb,hsw,'Hub Summary');
+    XLSX.utils.book_append_sheet(wb,sheet([...BASE,'Reason'],r.ex.map(s=>[...row(s),s.why])),'Excluded')}
+  else{XLSX.utils.book_append_sheet(wb,sheet([...BASE,'Feedback'],listOf(v,'new').map(s=>[...row(s),fbOf(s)])),'Joined Last Month');XLSX.utils.book_append_sheet(wb,sheet([...BASE,'Feedback'],listOf(v,'old').map(s=>[...row(s),fbOf(s)])),'Other Stars');XLSX.utils.book_append_sheet(wb,sheet(['Hub','Last Mile Active','Active (Got Work)','Absent','Absent Last Month','Absent Other','Absent With Feedback','Absent Without Feedback'],hs),'Hub Summary')}
+  saveX(`${v==='v1'?'Absence Hubs':'Absence'} ${d}.xlsx`,wb)}
+
+/* events */
+const ctx=t=>{const box=t.closest('.res');if(!box)return null;const gc=t.closest('[data-g]');return{box,v:box.id.slice(4),g:gc?gc.dataset.g:''}};
+const tables=v=>groups(v).forEach(g=>table(v,g));
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.type==='file'){const f=t.files[0],slot=t.closest('.src').dataset.slot;if(f)loadFile(slot,f);t.value='';return}
+  if(t.matches('select[data-f]')){S[t.dataset.slot].map[t.dataset.f]=+t.value;renderSlots();run();return}
+  if(t.matches('[data-r]')){RU={...RU,[t.dataset.r]:t.value.split(/[\n,]+/).map(x=>x.trim()).filter(Boolean)};try{localStorage.setItem('iff-rules',JSON.stringify(RU))}catch(_){}run();return}
+  if(t.id==='d1'||t.id==='d2'){run();return}
+  const c=ctx(t);if(!c)return;const{box,v,g}=c,u=U[v];
+  if(t.matches('[data-h]')){u.hub=t.value;render(v)}
+  else if(t.matches('[data-all]')){shown(v,g).forEach(s=>t.checked?u.sel.add(s.k):u.sel.delete(s.k));table(v,g)}
+  else if(t.classList.contains('ck')){const k=t.closest('tr').dataset.k;t.checked?u.sel.add(k):u.sel.delete(k);t.closest('tr').classList.toggle('sel',t.checked);box.querySelector(`[data-cnt="${g}"]`).textContent=cntTxt(v,g)}});
+document.addEventListener('input',e=>{const t=e.target,c=ctx(t);if(!c)return;
+  if(t.matches('[data-q]')){U[c.v].q=t.value;tables(c.v)}
+  else if(t.classList.contains('fbc')){edits.set(t.closest('tr').dataset.k,t.textContent.trim())}});
+let pslot=null;
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.act==='paste'){pslot=t.closest('.src').dataset.slot;$('#pt').value='';$('#modal').hidden=false;$('#pt').focus();return}
+  if(t.dataset.act==='clear'){setSlot(t.closest('.src').dataset.slot,null);return}
+  if(t.id==='pok'){if(fromText(pslot,$('#pt').value))$('#modal').hidden=true;return}
+  if(t.id==='pcancel'){$('#modal').hidden=true;return}
+  if(t.id==='rreset'){RU=DEF;try{localStorage.removeItem('iff-rules')}catch(_){}fillRules();run();return}
+  if(t.hasAttribute('data-demo')){demo();return}
+  const c=ctx(t);if(!c)return;const{v,g}=c,u=U[v];
+  if(t.dataset.tab){u.tab=t.dataset.tab;u.sel.clear();render(v)}
+  else if(t.dataset.hub!=null){u.hub=u.hub===t.dataset.hub?'':t.dataset.hub;render(v)}
+  else if(t.dataset.c){const k=t.dataset.c;if(k==='xlsx')return exportX(v);
+    if(k==='both'){const A=shown(v,'new'),B=shown(v,'old');if(!A.length&&!B.length)return toast('مفيش مناديب للنسخ');const rows=[...A.map(s=>vals(v,s)),...(A.length&&B.length?[[]]:[]),...B.map(s=>vals(v,s))];return copy(tsv(cols(v),rows),A.length+B.length)}
+    let L=shown(v,g);if(k==='sel'){L=listOf(v,g).filter(s=>u.sel.has(s.k));if(!L.length)return toast('حدد مناديب الأول من الجدول')}
+    if(!L.length)return toast('مفيش مناديب للنسخ');
+    if(k==='ids')return copy(L.map(s=>s.id).join('\n'),L.length);
+    copy(tsv(cols(v),L.map(s=>vals(v,s))),L.length)}});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=true});
+$$('.drop').forEach(d=>{d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over')});d.addEventListener('dragleave',()=>d.classList.remove('over'));d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');const f=e.dataTransfer.files[0];if(f)loadFile(d.closest('.src').dataset.slot,f)})});
+
+/* menu / routing */
+$('#gh').addEventListener('click',()=>{const b=$('#gh'),o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);$('#sub').hidden=o});
+function route(){const v=location.hash==='#absence'?'v2':'v1';$$('.view').forEach(s=>s.hidden=s.id!==v);$$('.sub a').forEach(a=>a.classList.toggle('on',a.dataset.v===v))}
+addEventListener('hashchange',route);route();
+
+/* theme */
+const root=document.documentElement;try{const th=localStorage.getItem('iff-mode');if(th)root.dataset.mode=th}catch(e){}
+const curMode=()=>root.dataset.mode||root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const setIcon=()=>{$('#theme').innerHTML=curMode()==='dark'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'};
+$('#theme').addEventListener('click',()=>{root.dataset.mode=curMode()==='dark'?'light':'dark';try{localStorage.setItem('iff-mode',root.dataset.mode)}catch(e){}setIcon()});
+new MutationObserver(setIcon).observe(root,{attributes:true,attributeFilter:['data-theme']});setIcon();
+
+/* clock */
+const fd=new Intl.DateTimeFormat('ar-EG',{weekday:'long'}),fe=new Intl.DateTimeFormat('en-GB',{weekday:'long'});
+function tick(){const d=new Date();$('#day').textContent=`${fd.format(d)} · ${fe.format(d)}`;$('#dt').textContent=`${p2(d.getDate())} ${MON[d.getMonth()]} ${d.getFullYear()} · ${d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}`;
+  const t=today();for(const id of['#d1','#d2']){const el=$(id);if(el.dataset.auto!=='0'&&el.value!==t){el.value=t;run()}}}
+$$('#d1,#d2').forEach(el=>el.addEventListener('input',()=>el.dataset.auto='0'));
+tick();setInterval(tick,1000);
+
+/* demo */
+function demo(){const hubs=['Nasr City','Maadi','Giza','Alex Smouha','Mansoura','Tanta','FM Hub','Middle Mile Cairo'],cons=['Speedex','Elite Riders','Fast Track','Rocket Logistics','Owned Fleet','SuperJet'],veh=['Motorcycle','Motorcycle','Car','Van','Jumbo'],fn=['Ahmed','Mohamed','Mahmoud','Omar','Youssef','Karim','Mostafa','Hassan','Ali','Tarek','Islam','Amr'],ln=['Samir','Fathy','Adel','Nabil','Salah','Gamal','Ashraf','Reda','Hany','Khaled'];
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];
+  const now=new Date(),rows=[];for(let i=0;i<140;i++){const nm=(rnd()<.04?'MM- ':'')+pick(fn)+' '+pick(ln)+' '+pick(ln);const jd=rnd()<.3?new Date(now.getFullYear(),now.getMonth(),now.getDate()-Math.floor(rnd()*45)):new Date(2025,Math.floor(rnd()*14),1+Math.floor(rnd()*27));rows.push([String(41000+i*7),nm,pick(hubs),String(7700000000+i*131),jd,pick(veh),pick(cons)])}
+  const mk=(h,r,src)=>({...toTable([h,...r],{}),map:{},src});
+  const st=mk(['Star Id','Full Name','Hub','Star Fawry Id','Joined At','Vehicle Type','Contractor'],rows,'بيانات تجريبية');st.map=Object.fromEntries(Object.keys(STAR).map(k=>[k,detect(st.headers,STAR[k])]));
+  const ofd=(p)=>{const r=[];rows.forEach(x=>{if(rnd()<p)for(let j=0;j<1+Math.floor(rnd()*4);j++)r.push(['TRK'+Math.floor(rnd()*1e8),x[0],x[1],x[2]])});const t=mk(['Tracking Number','Star Id','Star Name','Hub'],r,'بيانات تجريبية');t.map={id:1,name:2};return t};
+  S.stars=st;S.ofd1=ofd(.72);S.ofd2=ofd(.8);
+  const why=['إجازة مرضية','عطل في الموتوسيكل','مبيردش على التليفون','ظروف عائلية','هيرجع بكرة','طلب نقل Hub'];
+  const st2=mk(['Star Id','Full Name','Hub','Star Fawry Id','Joined At','Vehicle Type','Contractor','Hub Feedback'],rows.map(x=>[...x,rnd()<.4?pick(why):'']),'بيانات تجريبية');st2.map=Object.fromEntries(Object.keys(STAR2).map(k=>[k,detect(st2.headers,STAR2[k])]));S.stars2=st2;
+  renderSlots();run();toast('اتحملت بيانات تجريبية — ارفع ملفاتك الحقيقية مكانها')}
+
+fillRules();renderSlots();
+}
+</script>
+</body>
+</html>
